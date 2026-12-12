@@ -122,13 +122,17 @@ export const SoftwareSolutionsEs: React.FC<SoftwareSolutionsEsProps> = ({ onOpen
             Ya sea que necesites copilotos de IA, automatización de flujos o un producto a medida, diseñamos, construimos
             y desplegamos con seguridad y confiabilidad incorporadas.
           </p>
-          <button
-            onClick={onOpenContact}
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-white text-black font-semibold hover:bg-cyan-400 transition-colors shadow-[0_0_25px_rgba(255,255,255,0.2)]"
+          <a
+            href="/#walkthrough"
+            onClick={(event) => {
+              event.preventDefault();
+              onOpenContact();
+            }}
+            className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-white text-black font-semibold hover:bg-cyan-400 transition-colors shadow-[0_0_25px_rgba(255,255,255,0.2)] text-center leading-snug"
           >
-            Solicitar info / agendar llamada
+            Solicite un recorrido gratuito de 15 minutos
             <ArrowRight size={18} />
-          </button>
+          </a>
         </div>
       </section>
     </div>

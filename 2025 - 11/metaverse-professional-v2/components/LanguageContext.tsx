@@ -1,5 +1,5 @@
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { translations } from './translations';
 
 type Language = 'en' | 'es';
@@ -20,6 +20,12 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   };
 
   const t = translations[language];
+
+  useEffect(() => {
+    document.documentElement.lang = language === 'es' ? 'es' : 'en';
+    document.title = t.seo.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t.seo.description);
+  }, [language, t]);
 
   return (
     <LanguageContext.Provider value={{ language, toggleLanguage, t }}>

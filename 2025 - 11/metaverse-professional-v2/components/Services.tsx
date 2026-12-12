@@ -1,45 +1,50 @@
-
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Bot, Workflow, Server } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from './LanguageContext';
+import { NeonIcon } from './NeonIcon';
 
 export const Services: React.FC = () => {
   const { t } = useLanguage();
-
-  const icons = [Bot, Workflow, Server];
-  const colors = ['text-cyan-400', 'text-fuchsia-400', 'text-red-400'];
-  const borderColors = ['group-hover:border-cyan-400/50', 'group-hover:border-fuchsia-400/50', 'group-hover:border-red-400/50'];
+  const reduce = useReducedMotion();
+  const cards = [
+    { icon: 'new-software', title: t.services.newTitle, body: t.services.newBody, examples: t.services.newExamples },
+    { icon: 'existing-software', title: t.services.existingTitle, body: t.services.existingBody, examples: [] as string[] },
+  ];
 
   return (
-    <section className="py-20 bg-black relative z-10 border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 whitespace-pre-line">{t.services.heading}</h2>
+    <section id="ways" className="relative py-16 sm:py-24 scroll-mt-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-3">
+          <NeonIcon name="section-ways" />
+          <h2 className="text-3xl sm:text-4xl font-bold text-white text-balance">{t.services.heading}</h2>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {t.services.items.map((service, index) => {
-            const Icon = icons[index];
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={`group p-8 rounded-xl bg-zinc-900/40 border border-white/10 hover:bg-zinc-900/80 transition-all duration-300 ${borderColors[index]}`}
-              >
-                <div className={`w-12 h-12 rounded-lg bg-black border border-white/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform ${colors[index]}`}>
-                  <Icon size={24} />
-                </div>
-                <h3 className="text-xl font-bold mb-3 font-['Orbitron']">{service.title}</h3>
-                <p className="text-gray-400 leading-relaxed text-sm">
-                  {service.desc}
-                </p>
-              </motion.div>
-            );
-          })}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {cards.map((card, index) => (
+            <motion.article
+              key={card.title}
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              className="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8 backdrop-blur-md shadow-[0_0_0_1px_rgba(255,255,255,0.03)] hover:border-cyan-400/50 hover:shadow-[0_0_40px_rgba(34,211,238,0.12)] transition-shadow"
+            >
+              <div className="flex items-center gap-3">
+                <NeonIcon name={card.icon} />
+                <h3 className="text-2xl font-bold text-white">{card.title}</h3>
+              </div>
+              <p className="mt-3 text-base text-slate-300 leading-relaxed">{card.body}</p>
+              {card.examples.length > 0 && (
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {card.examples.map((example, exampleIndex) => (
+                    <li key={example} className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-sm text-cyan-100">
+                      <NeonIcon name={`example-${exampleIndex}`} size="xs" active />
+                      {example}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

@@ -14,14 +14,14 @@
     <link rel="icon" href="/assets/LOGO_V2.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <title>Metaverse Professional</title>
-    <meta name="title" content="Metaverse Professional | Smarter systems. Faster growth." />
-    <meta name="description" content="We help small and mid-size companies move beyond spreadsheets and manual work into smart, scalable systems using AI and Cloud Automation." />
+    <title>Metaverse Professional | Your business needs AI?</title>
+    <meta name="title" content="Metaverse Professional | Your business needs AI?" />
+    <meta name="description" content="Connect your business to the AI you prefer. We can build a simple system from scratch or automate the software you already use. Request a free 15-minute walkthrough." />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.metaverseprofessional.tech/" />
-    <meta property="og:title" content="Metaverse Professional | Smarter systems. Faster growth." />
-    <meta property="og:description" content="We help small and mid-size companies move beyond spreadsheets and manual work into smart, scalable systems using AI and Cloud Automation." />
+    <meta property="og:title" content="Metaverse Professional | Your business needs AI?" />
+    <meta property="og:description" content="Connect your business to the AI you prefer. We can build a simple system from scratch or automate the software you already use. Request a free 15-minute walkthrough." />
     
     <meta property="og:image" content="/assets/LOGO_V2.1_share.png" />
     
@@ -31,8 +31,8 @@
 
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://www.metaverseprofessional.tech/" />
-    <meta property="twitter:title" content="Metaverse Professional | Smarter systems. Faster growth." />
-    <meta property="twitter:description" content="We help small and mid-size companies move beyond spreadsheets and manual work into smart, scalable systems using AI and Cloud Automation." />
+    <meta property="twitter:title" content="Metaverse Professional | Your business needs AI?" />
+    <meta property="twitter:description" content="Connect your business to the AI you prefer. We can build a simple system from scratch or automate the software you already use. Request a free 15-minute walkthrough." />
     <meta property="twitter:image" content="/assets/LOGO_V2.1_share.png" />
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -74,6 +74,38 @@
       }
       ::-webkit-scrollbar-thumb:hover {
         background: #06b6d4;
+      }
+      .logo-orb {
+        border-radius: 50%;
+        -webkit-mask-image: radial-gradient(circle closest-side at center, #000 97%, transparent 100%);
+        mask-image: radial-gradient(circle closest-side at center, #000 97%, transparent 100%);
+      }
+      .connection-line {
+        stroke: rgba(103, 232, 249, 0.35);
+        stroke-dasharray: 6 8;
+        fill: none;
+      }
+      .connection-line-active {
+        stroke: #22d3ee;
+        filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.8));
+      }
+      .connection-pulse {
+        animation: connection-dash 2.8s linear infinite;
+      }
+      .flow-card:hover,
+      .flow-card:focus-within {
+        box-shadow: 0 0 32px rgba(34, 211, 238, 0.16);
+      }
+      @keyframes connection-dash {
+        to { stroke-dashoffset: -28; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .connection-pulse {
+          animation: none;
+        }
+        .connection-line-active {
+          stroke-dasharray: none;
+        }
       }
     </style>
   <script type="importmap">

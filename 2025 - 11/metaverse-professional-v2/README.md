@@ -1,30 +1,34 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Metaverse Professional
 
-# Run and deploy your AI Studio app
+Landing page for [metaverseprofessional.tech](https://metaverseprofessional.tech/). It is the React + Vite app that was built in Google AI Studio and is currently served from Google Cloud Run.
 
-This contains everything you need to run your app locally.
+The apex domain serves this app. `www.metaverseprofessional.tech` points at Shopify, not this project.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1jGKN2cAmXX_1Y7HJSFReIM4-OlnD429y
+## Run locally
 
-## Branding
+Requires Node.js 18 or newer.
 
-- Primary logo: `public/assets/MPLOGOSVG.svg`
-- Team photos: `public/assets/` (e.g., `jegf_mp.jpeg` for Enrique Gamboa, `eliasMP.jpeg` for Elías Ordaz)
+```bash
+npm install
+npm run dev
+```
 
-## Landing pages
+The dev server listens on port 3000. Production containers serve the built site with nginx on port 8080.
 
-- English: `/pages/software-solutions` — automation/AI/custom software overview with Enrique Gamboa profile and request-info CTA.
-- Spanish: `/pages/soluciones-de-software-innovadoras-para-un-mundo-web-3-0` — same layout in Spanish featuring Elías Ordaz and the request-info CTA.
+The contact form sends through the same EmailJS account as the live site. A request emails the visitor an automatic reply, and notifies the address saved on the EmailJS admin template. Set that template’s To field to `enrique@metaverseprofessional.tech, elias@metaverseprofessional.tech` so both inboxes get the notification. Cloud Build can still override the four `VITE_EMAILJS_*` values.
 
-## Run Locally
+## What is on the page
 
-**Prerequisites:**  Node.js
- 
+- Home: the same offer, two ways to help, a connection diagram, and an interactive demo, in a dark futuristic layout. English and Spanish use the same layout. The hero uses the 3D Metaverse Professional mark.
+- `/#walkthrough` opens the existing contact form. It does not book an appointment.
+- `/pages/software-solutions` — English software overview.
+- `/pages/soluciones-de-software-innovadoras-para-un-mundo-web-3-0` — the same page in Spanish.
+- `/privacy` and `/terms`.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Production
+
+Live site: https://metaverseprofessional.tech/
+
+Google Cloud Build builds `Dockerfile` and deploys the image to the Cloud Run service `mp-landing-v2` in `us-central1`. The service name in `cloudbuild.yaml` is `mp-landing-v2`. EmailJS values are passed as Cloud Build substitutions, not committed.
+
+A push to `main` in `jegamboafuentes/MP-Landing-Pages` builds this folder (`2025 - 11/metaverse-professional-v2`) and deploys Cloud Run. `cloudbuild.yaml` keeps `dir` pointed at that folder.

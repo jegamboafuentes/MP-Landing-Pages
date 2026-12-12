@@ -1,20 +1,20 @@
-
 import React from 'react';
 import { Hero } from './Hero';
 import { Services } from './Services';
-import { CircuitSection } from './CircuitSection';
+import { ConnectionDemo } from './ConnectionDemo';
+import { Walkthrough } from './Walkthrough';
 
 interface HomeProps {
   onOpenContact: () => void;
-  onNavigate: (page: 'home' | 'details', sectionId?: string) => void;
 }
 
-export const Home: React.FC<HomeProps> = ({ onOpenContact, onNavigate }) => {
+export const Home: React.FC<HomeProps> = ({ onOpenContact }) => {
   return (
-    <div className="animate-in fade-in duration-500">
-      <Hero onOpenContact={onOpenContact} onNavigate={onNavigate} />
+    <div className="relative bg-[#05070f] text-white">
+      <Hero onOpenContact={onOpenContact} />
       <Services />
-      <CircuitSection />
+      <ConnectionDemo />
+      <Walkthrough onOpenContact={onOpenContact} />
     </div>
   );
 };

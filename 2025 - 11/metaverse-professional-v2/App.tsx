@@ -29,11 +29,35 @@ const AppContent: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<Page>(getInitialPage);
   const [targetSection, setTargetSection] = useState<string | null>(null);
 
-  const handleOpenContact = () => setIsContactOpen(true);
+  const openWalkthrough = () => {
+    setCurrentPage('home');
+    const next = '/#walkthrough';
+    if (`${window.location.pathname}${window.location.hash}` !== next) {
+      window.history.pushState(null, '', next);
+    }
+    setIsContactOpen(true);
+  };
   const handleCloseContact = () => setIsContactOpen(false);
+
+  useEffect(() => {
+    const syncWalkthrough = () => {
+      if (window.location.pathname === '/' && window.location.hash === '#walkthrough') {
+        setCurrentPage('home');
+        setIsContactOpen(true);
+      }
+    };
+    syncWalkthrough();
+    window.addEventListener('hashchange', syncWalkthrough);
+    window.addEventListener('popstate', syncWalkthrough);
+    return () => {
+      window.removeEventListener('hashchange', syncWalkthrough);
+      window.removeEventListener('popstate', syncWalkthrough);
+    };
+  }, []);
 
   const handleNavigate = (page: Page, sectionId?: string) => {
     setCurrentPage(page);
+    if (page !== 'home') setIsContactOpen(false);
     if (page === 'home' || page === 'privacy' || page === 'terms' || page === 'softwareSolutions' || page === 'softwareSolutionsEs') {
       setTargetSection(null);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -52,24 +76,27 @@ const AppContent: React.FC = () => {
       softwareSolutionsEs: '/pages/soluciones-de-software-innovadoras-para-un-mundo-web-3-0',
     };
     const targetPath = pathMap[currentPage];
-    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
-      window.history.replaceState(null, '', targetPath);
+    const keepWalkthrough = currentPage === 'home' && window.location.hash === '#walkthrough';
+    const next = `${targetPath}${keepWalkthrough ? '#walkthrough' : ''}`;
+    const current = `${window.location.pathname}${window.location.hash}`;
+    if (current !== next) {
+      window.history.replaceState(null, '', next);
     }
   }, [currentPage]);
 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-cyan-500/30 selection:text-cyan-100 flex flex-col">
-      <Navbar onOpenContact={handleOpenContact} onNavigate={handleNavigate} currentPage={currentPage as 'home' | 'details'} />
+      <Navbar onOpenContact={openWalkthrough} onNavigate={handleNavigate} currentPage={currentPage as 'home' | 'details'} />
       
       <main className="flex-grow">
         {currentPage === 'softwareSolutions' && (
-          <SoftwareSolutions onOpenContact={handleOpenContact} />
+          <SoftwareSolutions onOpenContact={openWalkthrough} />
         )}
         {currentPage === 'softwareSolutionsEs' && (
-          <SoftwareSolutionsEs onOpenContact={handleOpenContact} />
+          <SoftwareSolutionsEs onOpenContact={openWalkthrough} />
         )}
         {currentPage === 'home' && (
-          <Home onOpenContact={handleOpenContact} onNavigate={handleNavigate} />
+          <Home onOpenContact={openWalkthrough} />
         )}
         {currentPage === 'details' && (
           <Details scrollToSection={targetSection} />
@@ -82,7 +109,7 @@ const AppContent: React.FC = () => {
         )}
       </main>
 
-      <Footer onOpenContact={handleOpenContact} onNavigate={handleNavigate} />
+      <Footer promo={currentPage !== 'home'} onOpenContact={openWalkthrough} onNavigate={handleNavigate} />
       
       <ContactModal isOpen={isContactOpen} onClose={handleCloseContact} />
     </div>

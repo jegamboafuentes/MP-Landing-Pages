@@ -1,15 +1,15 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Search, Code2, Users, Rocket } from 'lucide-react';
+import { MessagesSquare, ListChecks, Handshake } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
 
 export const Process: React.FC = () => {
   const { t } = useLanguage();
-  const icons = [Search, Code2, Users, Rocket];
+  const icons = [MessagesSquare, ListChecks, Handshake];
 
   return (
-    <section id="process" className="py-24 bg-zinc-950 relative overflow-hidden">
+    <section id="process" className="py-24 bg-zinc-950 relative overflow-hidden scroll-mt-24">
       <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-cyan-900/10 to-transparent pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -18,16 +18,16 @@ export const Process: React.FC = () => {
              initial={{ opacity: 0, x: -20 }}
              whileInView={{ opacity: 1, x: 0 }}
              viewport={{ once: true }}
-             className="text-4xl md:text-5xl font-bold mb-4 font-['Orbitron']"
+             className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4"
           >
             {t.process.title} <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">{t.process.titleHighlight}</span>
           </motion.h2>
-          <p className="text-xl text-gray-400 max-w-2xl">
+          <p className="text-base sm:text-xl text-gray-200 max-w-2xl leading-relaxed">
             {t.process.subtitle}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {t.process.steps.map((step, index) => {
             const Icon = icons[index];
             return (
@@ -40,7 +40,7 @@ export const Process: React.FC = () => {
                 className="relative p-8 rounded-2xl bg-black border border-white/10 hover:border-cyan-500/50 group transition-all duration-300"
               >
                 {/* Background Number */}
-                <div className="absolute right-4 top-4 text-8xl font-black text-white/5 group-hover:text-cyan-500/10 transition-colors pointer-events-none select-none font-['Orbitron']">
+                <div className="absolute right-4 top-4 text-6xl sm:text-7xl font-black text-white/5 group-hover:text-cyan-500/10 transition-colors pointer-events-none select-none">
                   0{index + 1}
                 </div>
 
@@ -49,10 +49,10 @@ export const Process: React.FC = () => {
                     <Icon size={28} />
                   </div>
                   
-                  <h3 className="text-2xl font-bold mb-4 font-['Orbitron'] text-white group-hover:text-cyan-400 transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-bold mb-4 text-white group-hover:text-cyan-400 transition-colors leading-snug">
                     {step.title}
                   </h3>
-                  <p className="text-gray-400 mb-6 leading-relaxed">
+                  <p className="text-gray-200 mb-6 leading-relaxed">
                     {step.desc}
                   </p>
                   
