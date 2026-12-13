@@ -15,9 +15,10 @@ export function readLanguageFromLocation(): Language {
   if (typeof window === 'undefined') return 'en';
   const path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
   const lang = new URLSearchParams(window.location.search).get('lang');
+  if (path.includes('/pages/software-solutions')) return lang === 'es' ? 'es' : 'en';
+  if (path.includes('soluciones-de-software')) return lang === 'en' ? 'en' : 'es';
   if (path === '/es' || path.startsWith('/es/')) return 'es';
   if (lang === 'es') return 'es';
-  if (path.includes('soluciones-de-software')) return 'es';
   return 'en';
 }
 

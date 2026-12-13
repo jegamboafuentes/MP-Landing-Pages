@@ -25,8 +25,13 @@ const getInitialPage = (): Page => {
 };
 
 const pathFor = (page: Page, language: 'en' | 'es'): string => {
-  if (page === 'softwareSolutions') return '/pages/software-solutions';
-  if (page === 'softwareSolutionsEs') return '/pages/soluciones-de-software-innovadoras-para-un-mundo-web-3-0';
+  if (page === 'softwareSolutions') {
+    return language === 'es' ? '/pages/software-solutions?lang=es' : '/pages/software-solutions';
+  }
+  if (page === 'softwareSolutionsEs') {
+    const base = '/pages/soluciones-de-software-innovadoras-para-un-mundo-web-3-0';
+    return language === 'en' ? `${base}?lang=en` : base;
+  }
   if (page === 'privacy') return language === 'es' ? '/privacy?lang=es' : '/privacy';
   if (page === 'terms') return language === 'es' ? '/terms?lang=es' : '/terms';
   return homePath(language);
@@ -78,14 +83,6 @@ const AppContent: React.FC = () => {
   };
 
   useEffect(() => {
-    if (language === 'es' && currentPage === 'softwareSolutions') {
-      setCurrentPage('softwareSolutionsEs');
-      return;
-    }
-    if (language === 'en' && currentPage === 'softwareSolutionsEs') {
-      setCurrentPage('softwareSolutions');
-      return;
-    }
     const targetPath = pathFor(currentPage, language);
     const keepWalkthrough = currentPage === 'home' && window.location.hash === '#walkthrough';
     const next = `${targetPath}${keepWalkthrough ? '#walkthrough' : ''}`;
