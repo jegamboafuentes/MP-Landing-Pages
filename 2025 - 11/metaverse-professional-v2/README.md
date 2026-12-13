@@ -21,8 +21,9 @@ The contact form sends through the same EmailJS account as the live site. A requ
 
 - Home: the same offer, two ways to help, a connection diagram, and an interactive demo, in a dark futuristic layout. English and Spanish use the same layout. The hero uses the 3D Metaverse Professional mark.
 - `/#walkthrough` opens the existing contact form. It does not book an appointment.
-- `/pages/software-solutions` — English software overview.
-- `/pages/soluciones-de-software-innovadoras-para-un-mundo-web-3-0` — the same page in Spanish.
+- `/es` — the same site in Spanish. The language button switches this address, so it can be shared.
+- `/pages/software-solutions` — English card page for Enrique’s QR code.
+- `/pages/soluciones-de-software-innovadoras-para-un-mundo-web-3-0` — Spanish card page for Elias’s QR code.
 - `/privacy` and `/terms`.
 
 ## Production

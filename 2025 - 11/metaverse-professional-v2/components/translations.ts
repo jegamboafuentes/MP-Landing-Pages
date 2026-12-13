@@ -129,8 +129,8 @@ export const translations = {
         titleHighlight: 'Architects',
         subtitle: 'A multidisciplinary team combining AI, cloud, and full-stack engineering.',
         members: [
-            { name: 'Enrique Gamboa', role: 'AI & Cloud Architect', bio: 'Designs AI agents, data pipelines, and cloud architectures that keep everything fast, secure, and scalable.' },
-            { name: 'Elias Ordaz', role: 'Backend & Frontend Architect', bio: 'Builds robust APIs and beautiful interfaces that make complex systems feel simple.' },
+            { name: 'Enrique Gamboa', role: 'AI & Cloud Architect', bio: 'Works with clients in English. Designs how your tools connect to the AI you prefer.' },
+            { name: 'Elias Ordaz', role: 'Backend & Frontend Architect', bio: 'Works with clients in Spanish. Builds the systems clients use.' },
             { name: 'Norberto Camacho', role: 'Backend & DevOps Architect', bio: 'Focuses on reliability, CI/CD, and infrastructure-as-code so your automations never sleep.' },
             { name: 'Javier Lugo', role: 'Backend & Databases Architect', bio: 'Designs high-performance database schemas and queries that power your analytics and AI.' },
             { name: 'Jonathan Ambrose', role: 'Business Advisor & Strategy Lead', bio: 'Guides strategic growth and business alignment.' },
@@ -337,8 +337,8 @@ export const translations = {
         titleHighlight: 'Arquitectos',
         subtitle: 'Un equipo multidisciplinario que combina IA, nube e ingeniería full-stack.',
         members: [
-            { name: 'Enrique Gamboa', role: 'Arquitecto de IA y Nube', bio: 'Diseña agentes de IA, tuberías de datos y arquitecturas en la nube rápidas, seguras y escalables.' },
-            { name: 'Elias Ordaz', role: 'Arquitecto Backend y Frontend', bio: 'Construye APIs robustas e interfaces hermosas que hacen que los sistemas complejos parezcan simples.' },
+            { name: 'Enrique Gamboa', role: 'Arquitecto de IA y Nube', bio: 'Atiende a los clientes en inglés. Diseña cómo se conectan tus herramientas con la IA que prefieres.' },
+            { name: 'Elias Ordaz', role: 'Arquitecto Backend y Frontend', bio: 'Atiende a los clientes en español. Construye los sistemas que usan los clientes.' },
             { name: 'Norberto Camacho', role: 'Arquitecto Backend y DevOps', bio: 'Se enfoca en la confiabilidad, CI/CD e infraestructura como código para que sus automatizaciones nunca duerman.' },
             { name: 'Javier Lugo', role: 'Arquitecto Backend y Bases de Datos', bio: 'Diseña esquemas de bases de datos de alto rendimiento y consultas que impulsan su análisis e IA.' },
             { name: 'Jonathan Ambrose', role: 'Asesor Comercial y Estrategia', bio: 'Guía el crecimiento estratégico y la alineación comercial.' },

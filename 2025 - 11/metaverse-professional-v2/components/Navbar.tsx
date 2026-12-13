@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { LogoMark } from './LogoMark';
 import { Menu, X, Globe, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useLanguage } from './LanguageContext';
+import { useLanguage, walkthroughHref } from './LanguageContext';
 
 interface NavbarProps {
   onOpenContact: () => void;
@@ -108,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onNavigate, curre
               </button>
 
               <a
-                href="/#walkthrough"
+                href={walkthroughHref(language)}
                 onClick={(event) => {
                   event.preventDefault();
                   onOpenContact();
@@ -175,7 +175,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onNavigate, curre
               ))}
               <div className="pt-8 px-3">
                 <a
-                  href="/#walkthrough"
+                  href={walkthroughHref(language)}
                   onClick={(event) => {
                     event.preventDefault();
                     setIsOpen(false);

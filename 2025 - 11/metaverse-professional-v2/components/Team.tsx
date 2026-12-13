@@ -6,14 +6,15 @@ import { useLanguage } from './LanguageContext';
 const memberConfig = [
   {
     // Enrique Gamboa (Index 0)
-    image: '/assets/jegf_mp.jpeg',
+    image: '/assets/enrique-gamboa.jpg',
     linkedin: 'https://www.linkedin.com/in/jegamboafuentes/',
-    github: 'https://github.com/jegamboafuentes', // Mock GitHub
+    github: 'https://github.com/jegamboafuentes',
+    website: 'https://enriquegamboa.info',
     showGithub: true
   },
   {
     // Elias Ordaz (Index 1)
-    image: '/assets/eliasMP.jpeg',
+    image: '/assets/elias-ordaz.jpg',
     linkedin: 'https://www.linkedin.com/in/el%C3%ADas-ordaz-s%C3%A1nchez-5905881a0',
     github: 'https://github.com/Elias0109', // Mock GitHub
     showGithub: true
@@ -89,6 +90,11 @@ export const Team: React.FC = () => {
                 <h3 className="text-xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors">{member.name}</h3>
                 <p className="text-sm text-fuchsia-400 font-mono mb-3">{member.role}</p>
                 <p className="text-sm text-gray-500 leading-snug">{member.bio}</p>
+                {'website' in config && config.website && (
+                  <a href={config.website} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-cyan-400 hover:text-cyan-300">
+                    enriquegamboa.info
+                  </a>
+                )}
               </motion.div>
             );
           })}

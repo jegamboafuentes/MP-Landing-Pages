@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { useLanguage } from './LanguageContext';
+import { useLanguage, walkthroughHref } from './LanguageContext';
 import { LogoMark } from './LogoMark';
 
 interface HeroProps {
@@ -8,7 +8,7 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const reduce = useReducedMotion();
 
   return (
@@ -39,7 +39,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
             <a
-              href="/#walkthrough"
+              href={walkthroughHref(language)}
               data-testid="walkthrough-cta"
               onClick={(event) => {
                 event.preventDefault();

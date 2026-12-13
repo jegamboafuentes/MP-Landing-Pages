@@ -1,5 +1,5 @@
 import React from 'react';
-import { useLanguage } from './LanguageContext';
+import { useLanguage, walkthroughHref } from './LanguageContext';
 import { NeonIcon } from './NeonIcon';
 
 interface WalkthroughProps {
@@ -7,7 +7,7 @@ interface WalkthroughProps {
 }
 
 export const Walkthrough: React.FC<WalkthroughProps> = ({ onOpenContact }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <section id="walkthrough" className="relative scroll-mt-24 px-4 sm:px-6 lg:px-8 pb-20">
@@ -18,7 +18,7 @@ export const Walkthrough: React.FC<WalkthroughProps> = ({ onOpenContact }) => {
         <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-white text-balance">{t.walkthrough.heading}</h2>
         <p className="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mx-auto">{t.walkthrough.body}</p>
         <a
-          href="/#walkthrough"
+          href={walkthroughHref(language)}
           onClick={(event) => {
             event.preventDefault();
             onOpenContact();

@@ -7,7 +7,7 @@ import { Home } from './components/Home';
 import { Details } from './components/Details';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { TermsOfService } from './components/TermsOfService';
-import { LanguageProvider } from './components/LanguageContext';
+import { homePath, LanguageProvider, useLanguage, walkthroughHref } from './components/LanguageContext';
 import { SoftwareSolutions } from './components/SoftwareSolutions';
 import { SoftwareSolutionsEs } from './components/SoftwareSolutionsEs';
 
@@ -24,15 +24,25 @@ const getInitialPage = (): Page => {
   return 'home';
 };
 
+const pathFor = (page: Page, language: 'en' | 'es'): string => {
+  if (page === 'softwareSolutions') return '/pages/software-solutions';
+  if (page === 'softwareSolutionsEs') return '/pages/soluciones-de-software-innovadoras-para-un-mundo-web-3-0';
+  if (page === 'privacy') return language === 'es' ? '/privacy?lang=es' : '/privacy';
+  if (page === 'terms') return language === 'es' ? '/terms?lang=es' : '/terms';
+  return homePath(language);
+};
+
 const AppContent: React.FC = () => {
+  const { language } = useLanguage();
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState<Page>(getInitialPage);
   const [targetSection, setTargetSection] = useState<string | null>(null);
 
   const openWalkthrough = () => {
     setCurrentPage('home');
-    const next = '/#walkthrough';
-    if (`${window.location.pathname}${window.location.hash}` !== next) {
+    const next = walkthroughHref(language);
+    const current = `${window.location.pathname}${window.location.hash}`;
+    if (current !== next) {
       window.history.pushState(null, '', next);
     }
     setIsContactOpen(true);
@@ -41,7 +51,8 @@ const AppContent: React.FC = () => {
 
   useEffect(() => {
     const syncWalkthrough = () => {
-      if (window.location.pathname === '/' && window.location.hash === '#walkthrough') {
+      const path = window.location.pathname.replace(/\/+$/, '') || '/';
+      if ((path === '/' || path === '/es') && window.location.hash === '#walkthrough') {
         setCurrentPage('home');
         setIsContactOpen(true);
       }
@@ -67,26 +78,26 @@ const AppContent: React.FC = () => {
   };
 
   useEffect(() => {
-    const pathMap: Record<Page, string> = {
-      home: '/',
-      details: '/',
-      privacy: '/privacy',
-      terms: '/terms',
-      softwareSolutions: '/pages/software-solutions',
-      softwareSolutionsEs: '/pages/soluciones-de-software-innovadoras-para-un-mundo-web-3-0',
-    };
-    const targetPath = pathMap[currentPage];
+    if (language === 'es' && currentPage === 'softwareSolutions') {
+      setCurrentPage('softwareSolutionsEs');
+      return;
+    }
+    if (language === 'en' && currentPage === 'softwareSolutionsEs') {
+      setCurrentPage('softwareSolutions');
+      return;
+    }
+    const targetPath = pathFor(currentPage, language);
     const keepWalkthrough = currentPage === 'home' && window.location.hash === '#walkthrough';
     const next = `${targetPath}${keepWalkthrough ? '#walkthrough' : ''}`;
-    const current = `${window.location.pathname}${window.location.hash}`;
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (current !== next) {
       window.history.replaceState(null, '', next);
     }
-  }, [currentPage]);
+  }, [currentPage, language]);
 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-cyan-500/30 selection:text-cyan-100 flex flex-col">
-      <Navbar onOpenContact={openWalkthrough} onNavigate={handleNavigate} currentPage={currentPage as 'home' | 'details'} />
+      <Navbar onOpenContact={openWalkthrough} onNavigate={handleNavigate} currentPage={currentPage} />
       
       <main className="flex-grow">
         {currentPage === 'softwareSolutions' && (
@@ -109,7 +120,7 @@ const AppContent: React.FC = () => {
         )}
       </main>
 
-      <Footer promo={currentPage !== 'home'} onOpenContact={openWalkthrough} onNavigate={handleNavigate} />
+      <Footer promo={currentPage === 'details' || currentPage === 'privacy' || currentPage === 'terms'} onOpenContact={openWalkthrough} onNavigate={handleNavigate} />
       
       <ContactModal isOpen={isContactOpen} onClose={handleCloseContact} />
     </div>

@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { useLanguage } from './LanguageContext';
+import { useLanguage, walkthroughHref } from './LanguageContext';
 import { LogoMark } from './LogoMark';
 
 interface FooterProps {
@@ -11,7 +11,7 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenContact, onNavigate, light = false, promo = true }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <footer id="contact" className={light ? 'bg-white pt-4 pb-10 border-t border-slate-200' : 'bg-zinc-950 pt-20 pb-10 border-t border-white/10'}>
@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onNavigate, light
           </p>
 
           <a
-            href="/#walkthrough"
+            href={walkthroughHref(language)}
             onClick={(event) => {
               event.preventDefault();
               onOpenContact();
